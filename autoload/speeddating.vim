@@ -645,7 +645,8 @@ endfunction
 
 function! s:createtimehandler(format) abort
   let pattern = '^\%(%?\=\[.\{-\}\]\|%[-_0^]\=.\|[^%]*\)'
-  let regexp = ['\%(\<\|-\@=\)']
+  " A hyphen after an identifier is a separator, not a year sign.
+  let regexp = [a:format =~# '^%Y-' ? '\%([[:alnum:]_]\)\@<!' : '\%(\<\|-\@=\)']
   let reader = []
   let targets = [' ']
   let template = ""
